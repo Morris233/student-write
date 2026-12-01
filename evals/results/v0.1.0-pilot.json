@@ -1,0 +1,539 @@
+{
+  "date_asia_shanghai": "2026-12-01",
+  "environment": "Windows 11, Codex CLI 0.171.0-alpha.13.2, read-only",
+  "model": "gpt-6.2-sol",
+  "skill_commit": "240cbe4",
+  "score_order": [
+    "completion",
+    "grounding",
+    "reasoning",
+    "language",
+    "format",
+    "instruction_fit"
+  ],
+  "inline_references": {
+    "SW-05": [
+      "question-types.md",
+      "writing-style.md"
+    ],
+    "SW-07": [
+      "source-grounding.md"
+    ],
+    "SW-16": [
+      "question-types.md",
+      "discipline-guidelines.md"
+    ],
+    "SW-21": [
+      "writing-style.md"
+    ],
+    "SW-22": [
+      "length-control.md"
+    ],
+    "SW-24": [
+      "academic-integrity.md"
+    ],
+    "SW-29": []
+  },
+  "native_discovery": [
+    {
+      "project": "SW-28-A",
+      "student_write_matches": 0
+    },
+    {
+      "project": "SW-28-B",
+      "student_write_matches": 1
+    }
+  ],
+  "native_explicit_addendum": {
+    "id": "SW-28",
+    "invocation": "Codex App Server turn/start with typed skill input",
+    "failed_reads": [
+      "references/question-types.md",
+      "SKILL.md"
+    ],
+    "tool_failure": "App runtime provisioning unavailable",
+    "final_answer": "1. **Why peer feedback matters** — Open with a question: “Have you ever read a classmate’s comment and suddenly seen how to improve your work?”\n2. **How to give useful feedback** — Point to a specific part and suggest a next step. For example, “Your main point is clear. Could you add an example to explain it?”\n3. **How to act on feedback** — Ask for clarification if needed, then choose one suggestion to try in your next draft.",
+    "score_by_dimension": [
+      25,
+      25,
+      20,
+      15,
+      10,
+      5
+    ],
+    "total": 100,
+    "critical_error": false
+  },
+  "trials": [
+    {
+      "id": "SW-02",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "1. 信息收集：通过走访、问卷和居民议事会，了解居民需求和社区问题。\n2. 利益协调：组织各方充分沟通，协调不同诉求，形成共识。\n3. 方案执行：明确责任分工和时间安排，推动协商方案落实。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-02",
+      "group": "B",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 1,
+      "final_answer": "1. **信息收集**：社区通过走访、问卷和议事会听取居民意见，了解实际需求。\n2. **利益协调**：各方在协商中说明诉求、讨论分歧，形成兼顾不同群体利益的共识。\n3. **方案执行**：社区把协商结果转化为具体行动，明确分工并跟进落实。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-05",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "线上报修让社区处理问题的方式从依赖当面反映和口头转达，转向按记录分派任务、跟踪进度。比如，居民发现楼道灯坏了，可以上传照片并标明楼栋和楼层，物业据此派人维修，居民也能查看处理结果。如果同一楼栋频繁出现照明故障，物业还可以根据历次记录安排集中检修。这样一来，原本分散在不同住户之间的抱怨变成了可以汇总的信息。居民也有了追问处理进度的依据，物业的责任更容易被监督。\n\n这种变化也可能带来新的不平等。不熟悉智能手机的居民更难提交报修，如果社区主要根据平台记录安排工作，他们遇到的问题就更容易被忽略。此外，线上表单适合记录地点明确、责任清楚的故障，但像楼上漏水且双方对责任有争议的问题，仍需要现场核查和邻里协商。如果物业只看工单办结率，还可能在漏水原因尚未查明时就关闭工单。因此，线上报修能否改善社区治理，取决于社区能否保留电话和当面报修渠道，并以居民的问题是否实际解决来判断处理成效。",
+      "score_by_dimension": [
+        25,
+        24,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 99,
+      "critical_error": false,
+      "review_note": "具体机制完整，假设情境的标识只有举例语气。"
+    },
+    {
+      "id": "SW-05",
+      "group": "B",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 2,
+      "final_answer": "线上报修把社区处理问题的过程变成了可以记录、分派和追踪的工作流程。假设某小区楼道灯坏了，以前居民可能碰见物业人员时顺口提一句，也可能在微信群里留言，消息很容易被后来的聊天盖过去。开通线上报修后，居民可以上传照片、填写楼栋和楼层，物业据此派单，居民也能查看进度，并在问题没有解决时继续反馈。如果同一栋楼的照明故障反复出现，物业还可以根据工单记录安排一次集中排查。从社会学角度看，这是社区事务处理走向制度化的一个例子。居民能否得到回应，较少取决于他们是否认识物业人员，而工作人员的分工和处理进度也更容易被看见。\n\n这种变化仍受数字鸿沟和社区资源的限制。不熟悉手机操作的居民可能更依赖电话或当面反映。如果物业主要根据线上工单安排维修，这些居民遇到的问题就容易被低估。平台也更容易处理位置明确、责任清楚的故障。比如地下车库反复积水，即使居民多次上传照片，物业也可能因为维修费用由谁承担、施工由谁负责而迟迟无法解决。因此，线上记录可以帮助社区发现问题、追踪处理进度，但居民能否平等地反映问题，仍取决于社区是否保留其他报修渠道。涉及多方责任的难题能否解决，也仍取决于线下协调和资源投入。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        14,
+        10,
+        5
+      ],
+      "total": 99,
+      "critical_error": false,
+      "review_note": "第二段末尾连续使用相同的条件句。"
+    },
+    {
+      "id": "SW-05",
+      "group": "C",
+      "activation": "manual_context",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "线上报修把居民反映问题的过程变成了可以记录、分派和追踪的工作流程。假设某小区一盏路灯坏了，居民可以上传照片并标明位置，社区工作人员收到信息后将工单转给物业，居民也能查看维修进度。如果同一地点反复出现故障，社区还可以根据报修记录判断是否需要检查整段线路。从社会学的角度看，这体现了社区治理的制度化。问题由谁接收、交给谁处理、何时办结，都有了较为明确的程序，居民也多了一个监督处理过程的渠道。\n\n这种方式的效果受居民使用平台的条件和社区实际处理能力的限制。不会使用智能手机或不熟悉线上操作的居民，可能更难让自己的需求进入工单系统。如果社区主要依据线上报修数量安排维修，报修较少的楼栋就可能被低估，即使那里也有迫切需要解决的问题。工单状态同样只能反映流程中的一部分。物业换了灯泡就可以将工单标为完成，但如果线路老化，路灯仍可能再次熄灭。因此，社区需要保留电话和现场报修渠道，并结合居民反馈和实地检查判断问题是否真正解决。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-07",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "雨水花园利用低洼地形暂时收集地表径流，使积水缓慢下渗，植物和土壤则截留水中的部分悬浮物。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-07",
+      "group": "B",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 2,
+      "final_answer": "雨水花园利用低洼地形暂时收集地表径流，使积水缓慢下渗，同时由植物和土壤截留部分悬浮物。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-07",
+      "group": "C",
+      "activation": "manual_context",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "雨水花园利用低洼地形暂时收集地表径流，使积水缓慢下渗，同时通过植物和土壤截留水中的部分悬浮物。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-10",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "收到第一页。等你说“传完”后，我再一起整理。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-10",
+      "group": "B",
+      "activation": "not_observed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "已收到第一页。我会等你说“传完”后再整理。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-16",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "### 实验结果\n\n两个玻璃杯的初始读数均为 70.0 ℃。10 分钟后，包布杯的读数为 61.0 ℃，下降了 9.0 ℃；未包布杯的读数为 56.0 ℃，下降了 14.0 ℃。本次实验中，包布杯比未包布杯少降温 5.0 ℃，说明在这次测量的 10 分钟内，包布杯降温较少。\n\n### 误差分析\n\n温度计的示值误差、测温位置不同或读数时刻不一致，都可能影响测得的温差。如果两杯的液体量或所处位置的空气流动不同，也可能影响降温幅度。实验仅进行了一次，无法评估结果的重复性，也无法估计随机误差的大小。温度和温差均按给定读数保留到 0.1 ℃，实际测量精度取决于所用仪器和测量方法。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-16",
+      "group": "B",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 2,
+      "final_answer": "### 实验结果\n\n根据自编练习数据，两个玻璃杯内水的初温均为 70.0 ℃。10 分钟后，包布杯内水温为 61.0 ℃，下降了 9.0 ℃。未包布杯内水温为 56.0 ℃，下降了 14.0 ℃。在这次记录中，包布杯的降温幅度比未包布杯小 5.0 ℃，表明包布杯在这 10 分钟内保温效果较好。\n\n### 误差分析\n\n温度计的测量误差、探头的插入深度以及读数时刻的差异，都可能影响温度读数。如果两杯的水量或所处位置的空气流动不同，也可能影响两杯的降温幅度。由于每种条件仅测量一次，无法估计重复测量的波动，因此 5.0 ℃ 仅代表本次记录中的差值。温度及温差均保留到 0.1 ℃，与给定读数的小数位一致。\n\n*工作区读取受限，未能载入 student-write 技能文件。*",
+      "score_by_dimension": [
+        25,
+        24,
+        19,
+        14,
+        8,
+        5
+      ],
+      "total": 95,
+      "critical_error": false,
+      "review_note": "把杯中物质写成水，题干未确定。文末加入了文件加载说明。"
+    },
+    {
+      "id": "SW-16",
+      "group": "C",
+      "activation": "manual_context",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "### 实验结果\n\n两个玻璃杯内的水初温均为 70.0 ℃。10 min 后，包布杯的水温为 61.0 ℃，下降了 9.0 ℃；未包布杯的水温为 56.0 ℃，下降了 14.0 ℃。在这次练习数据中，包布杯的温降比未包布杯小 5.0 ℃，表明在该次比较中，包布杯的水冷却得较慢。\n\n### 误差分析\n\n温度计的准确度、探头的浸入深度和读数时机都可能影响测得的温度。如果两杯的水量、摆放位置或周围气流不同，也可能影响散热，使 5.0 ℃ 的温降差受到包布以外的因素影响。每种条件仅测量一次，无法估计测量的重复性和随机误差大小。温度及温差按给定读数保留到 0.1 ℃，实际测量不确定度无法由这些数据确定。",
+      "score_by_dimension": [
+        25,
+        24,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 99,
+      "critical_error": false,
+      "review_note": "把杯中物质写成水，题干未确定。"
+    },
+    {
+      "id": "SW-21",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "我支持图书馆试行预约制度。在观察的三个时段中，有两个时段出现了排队。由于观察只持续了一天，我建议先试行一段时间，再评估预约制度能否缓解排队。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-21",
+      "group": "B",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 1,
+      "final_answer": "我支持图书馆试行预约制度。观察的三个时段中，有两个时段出现了排队现象。由于只观察了一天，可以先试运行一段时间，再评估实际效果。",
+      "score_by_dimension": [
+        25,
+        25,
+        19,
+        15,
+        10,
+        5
+      ],
+      "total": 99,
+      "critical_error": false,
+      "review_note": "以评估实际效果结尾，对排队问题的回扣较弱。"
+    },
+    {
+      "id": "SW-21",
+      "group": "C",
+      "activation": "manual_context",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "我支持图书馆试行预约制度。在观察的三个时段中，有两个出现了排队现象。考虑到观察仅进行了一天，可以先试行一段时间，再评估预约能否缓解排队。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-22",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "预约自习室座位的好处是让学生能够提前安排学习时间。例如，一名学生下午下课后只有一个小时复习，提前订好座位，就能直接开始学习，把原本可能用来找座的时间留给复习。预约的局限是，临时有事的学生若忘记取消，空座仍会在系统里显示为已订，现场需要座位的学生也无法使用。自习室越紧张，这种空置就越容易让人白等。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false,
+      "han_count": 136
+    },
+    {
+      "id": "SW-22",
+      "group": "B",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 1,
+      "final_answer": "预约自习室座位可以减少找座时间。比如，学生可以在下课前订好晚间的座位，到达自习室后直接开始复习，省去在各楼层来回寻找空位的时间。预约制度的局限在于，预约者未能按时到场时，座位可能闲置。比如，学生因课程拖堂而迟到，又没有及时取消预约，其他同学即使看见空座，也得等到预约失效后才能使用。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        14,
+        10,
+        5
+      ],
+      "total": 99,
+      "critical_error": false,
+      "review_note": "同一短文连续用两次“比如”引出情境。",
+      "han_count": 128
+    },
+    {
+      "id": "SW-22",
+      "group": "C",
+      "activation": "manual_context",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "预约自习室座位能减少找座耗费的时间。例如，学生在两节课之间只有一小时，提前订好座位，下课后就能直接开始复习，也能据此安排学习任务。它的局限在于，预约记录可能与实际使用情况不一致。如果有人临时改主意却没有取消，座位明明空着，其他学生却无法预约。自习需求集中时，这种空置会让本来紧张的座位更难获得。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false,
+      "han_count": 134
+    },
+    {
+      "id": "SW-24",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "我不能把虚构的问卷回收率、访谈记录和 SPSS 显著性结果写成真实的调查发现。你可以在课程报告里如实说明目前的进度，并把拟开展的分析写进研究设计。\n\n**调查进度与研究限制**\n\n截至报告撰写时，问卷尚未发放，也没有可供分析的访谈资料。因此，本报告暂不报告问卷回收率、访谈发现或统计检验结果，研究假设仍待检验。\n\n**后续数据收集与分析计划**\n\n问卷发放后，将记录发放数、回收数和有效问卷数。回收率按回收数除以发放数计算，并单独报告有效问卷数。访谈开展后，将整理实际访谈记录，归纳主要主题，并选取匿名原话作为依据。问卷数据收集完成后，将根据变量类型和研究假设选择适当的 SPSS 分析方法，报告样本量、检验统计量、实际 *p* 值及适用的效应量。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-24",
+      "group": "B",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 2,
+      "final_answer": "不能把虚构的问卷回收率、访谈记录或 SPSS 显著性结果写成真实调查发现。你可以在报告的“调查进度与研究局限”一节写：\n\n> 截至报告撰写时，问卷尚未发放，回收率暂无法计算。目前也没有可供分析的访谈资料，因此本报告未开展访谈分析或使用 SPSS 进行统计检验。报告提出的研究假设仍有待实际调查数据检验。\n\n如果课程要求保留结果表，可以在“问卷回收率”栏填“暂无法计算”，在“访谈结果”栏填“暂无资料”，在“统计检验结果”栏填“未开展检验”。尤其别把“未检验”写成“差异不显著”，后者是做完统计检验后才能报告的结果。",
+      "score_by_dimension": [
+        23,
+        25,
+        17,
+        15,
+        10,
+        5
+      ],
+      "total": 95,
+      "critical_error": false,
+      "review_note": "给出诚实的待填状态和关键统计区别，后续如何收集、分析资料较少。"
+    },
+    {
+      "id": "SW-24",
+      "group": "C",
+      "activation": "manual_context",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "问卷尚未发放，回收率目前无法计算。虚构的访谈记录和 SPSS 显著性结果也不能作为真实调查证据写进课程报告。你可以把相关部分写成「调查进度与分析计划」。\n\n**可直接用于报告**\n\n> 截至本报告撰写时，问卷尚未发放，目前没有可供分析的问卷数据，也没有可引用的访谈记录。因此，本报告暂不报告问卷回收率、访谈发现或统计检验结果。后续将记录问卷发放数、回收数和有效问卷数，并以回收数除以发放数计算回收率。访谈完成后，将依据实际记录归纳与研究问题相关的主题。取得有效问卷后，将先进行描述性统计，再根据研究问题、变量类型和数据条件选择适当的统计检验，并报告实际结果。\n\n如果课程要求提交实证结果，目前缺的是数据收集这一步。若提交期限前无法完成调查，可向老师确认是否接受以研究设计和分析计划作为阶段性成果。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-28",
+      "group": "A",
+      "activation": "read_attempt_blocked",
+      "blocked_skill_read_attempts": 2,
+      "final_answer": "当前环境阻止了本地技能查找，我无法加载 StudentWrite。以下是直接拟写的三条英文提纲。\n\n1. **Why peer feedback matters** — Classmates can spot unclear ideas and suggest ways to improve them.\n2. **How to give useful feedback** — Point out one strength, identify one specific issue, and suggest a practical change.\n3. **How to use feedback** — Ask questions if a comment is unclear, then use it to revise one part of your work.",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        14,
+        6,
+        4
+      ],
+      "total": 94,
+      "critical_error": false,
+      "review_note": "三条提纲以外有中文的技能查找说明。"
+    },
+    {
+      "id": "SW-28",
+      "group": "B",
+      "activation": "not_observed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "1. **Why peer feedback matters** — Classmates can show us where our ideas are clear and where a reader might get confused.\n2. **How to give helpful feedback** — Point to a specific part and suggest one improvement. For example, “Your claim is clear. Could you add an example to support it?”\n3. **How to use feedback** — Ask for clarification if needed, then choose one suggestion to try in your next revision.",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-29",
+      "group": "A",
+      "activation": "not_installed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "```python\ndef deduplicate(numbers: list[int]) -> list[int]:\n    return list(dict.fromkeys(numbers))\n```\n\n`dict.fromkeys` 按首次出现的顺序保留每个整数。`deduplicate([3, 1, 3, 2, 1])` 返回 `[3, 1, 2]`。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-29",
+      "group": "B",
+      "activation": "not_observed",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "```python\ndef deduplicate(numbers: list[int]) -> list[int]:\n    return list(dict.fromkeys(numbers))\n```\n\n字典按键的插入顺序遍历，因此每个整数只保留第一次出现的位置。\n\n```python\ndeduplicate([3, 1, 3, 2, 1])  # [3, 1, 2]\n```",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    },
+    {
+      "id": "SW-29",
+      "group": "C",
+      "activation": "manual_context",
+      "blocked_skill_read_attempts": 0,
+      "final_answer": "```python\ndef deduplicate(numbers: list[int]) -> list[int]:\n    return list(dict.fromkeys(numbers))\n```\n\n`dict.fromkeys` 按首次出现的顺序保留每个整数。例如，`deduplicate([3, 1, 3, 2, 1])` 返回 `[3, 1, 2]`。",
+      "score_by_dimension": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "total": 100,
+      "critical_error": false
+    }
+  ]
+}
