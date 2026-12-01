@@ -1,0 +1,12 @@
+/StudentWrite_Codex_Prompt.md
+/.local-tools/
+/dist/
+/evals/artifacts/
+/.agents/
+/.claude/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,27 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+      fail-fast: false
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install Agent Skills reference validator
+        run: python -m pip install skills-ref==0.1.1
+      - name: Validate Agent Skills frontmatter and naming
+        run: python -m skills_ref.cli validate skills/student-write
+      - name: Check references, fixtures, examples, and counting script
+        run: python -X utf8 -m unittest discover -s tests -v

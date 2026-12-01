@@ -1,0 +1,17 @@
+name: Feature request / 功能建议
+description: Suggest a concrete coursework scenario / 建议一个课程场景
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario and current difficulty / 场景与当前困难
+      description: Include an original or synthetic example. 请使用原创或自编例子。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected behavior / 期望行为
+      description: Describe what the resulting answer should do and how to check it. 说明期望的答文和验证办法。
+    validations:
+      required: true
