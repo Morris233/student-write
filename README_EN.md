@@ -17,10 +17,13 @@ A generic answer says that digital technology improves community services. A con
 
 ## Installation
 
-Download the core ZIP from the [v0.1.0 release](https://github.com/Morris233/student-write/releases/tag/v0.1.0) or clone the repository and use `skills/student-write/`.
+**Recommended: Release ZIP.** Under Assets on the [v0.1.1 release](https://github.com/Morris233/student-write/releases/tag/v0.1.1), download `student-write-v0.1.1.zip` (not GitHub’s automatically generated “Source code” archive). Extract it and copy the entire `student-write` folder, including `references/`, into one of the directories below.
+
+To install from a clone instead:
 
 ```sh
-git clone --branch v0.1.0 https://github.com/Morris233/student-write.git
+git clone --branch v0.1.1 https://github.com/Morris233/student-write.git
+cd student-write
 ```
 
 Copy the entire `student-write` folder into a location below. Project paths belong to the project where you will use the Skill. The resulting path should end in `student-write/SKILL.md`.
@@ -53,9 +56,17 @@ else
 fi
 ```
 
-**Built-in installer.** In a Codex session with `$skill-installer`, ask it to install from `https://github.com/Morris233/student-write/tree/main/skills/student-write`. Clients also discover folders installed in their native skill directories. To update, download the desired version, check for local customizations, and replace the installed folder. To uninstall, remove that folder from the scope you used. Restart the client if the list needs a refresh. [Codex Skills documentation](https://learn.chatgpt.com/docs/build-skills) · [Claude Code installation paths](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+**Built-in installer.** In a Codex session with `$skill-installer`, ask it to install from `https://github.com/Morris233/student-write/tree/v0.1.1/skills/student-write`. Clients also discover folders installed in their native skill directories. To update, download the desired version, check for local customizations, and replace the installed folder. To uninstall, remove that folder from the scope you used. Restart the client if the list needs a refresh. [Codex Skills documentation](https://learn.chatgpt.com/docs/build-skills) · [Claude Code installation paths](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
 **Manual prompting.** In a host without native skill support, paste [SKILL.md](skills/student-write/SKILL.md) and supply the references relevant to your task.
+
+**GitHub CLI quick install (optional).** With an up-to-date GitHub CLI, run this from the Git root of the target coursework project. This installation method was checked with GitHub CLI 2.106.0; use the ZIP if your CLI is older:
+
+```sh
+gh skill install Morris233/student-write student-write@v0.1.1 --agent codex --scope project
+```
+
+**Verify in Codex.** Open the same target project for a project-scoped install. The presence of `student-write/SKILL.md` checks file placement only. Then select or explicitly invoke `$student-write` to check that Codex discovers it. Seeing the skill does not establish that Codex opened `SKILL.md` or any files in `references/`; confirm actual access separately when the task needs those references.
 
 ## Usage
 
@@ -66,7 +77,7 @@ fi
 
 ## Compatibility, testing, and scope
 
-| Environment | v0.1.0 status |
+| Environment | Verified coverage and limitations |
 | --- | --- |
 | Agent Skills format | Passed the reference validator and skill-creator structural check |
 | Codex CLI | See [evaluation results](evals/results/README.md) for the Windows sample and activation evidence |
@@ -88,7 +99,7 @@ The Skill collects no data itself. File handling, model access, and data practic
 
 We welcome original examples, new cases, disciplinary guidance, tests, and installation feedback. See the [contribution guide](CONTRIBUTING.md).
 
-v0.1.0 establishes the core guidance and public cases. v0.2.0 targets more cases, activation improvements, and cross-client trials. v0.3.0 targets systematic comparisons, course settings, and longer writing workflows. v1.0.0 targets reproducible evaluation and stable installation. See the [changelog](CHANGELOG.md).
+v0.1.0 establishes the core guidance and public cases. v0.1.1 clarifies source grounding and installation. v0.2.0 targets more cases, activation improvements, and cross-client trials. v0.3.0 targets systematic comparisons, course settings, and longer writing workflows. v1.0.0 targets reproducible evaluation and stable installation. See the [changelog](CHANGELOG.md).
 
 Licensed under the [MIT License](LICENSE).
 

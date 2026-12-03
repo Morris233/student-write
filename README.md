@@ -17,10 +17,13 @@ StudentWrite 是一个 Agent Skill。它帮助本科生理解课程要求、整�
 
 ## 安装
 
-可下载 [v0.1.0 Release](https://github.com/Morris233/student-write/releases/tag/v0.1.0) 中的核心 ZIP，也可克隆仓库后取出 `skills/student-write/`。
+**推荐：使用 Release 安装包。** 在 [v0.1.1 Release](https://github.com/Morris233/student-write/releases/tag/v0.1.1) 的 Assets（资源）中下载 `student-write-v0.1.1.zip`，不要选 GitHub 自动生成的 “Source code” 压缩包。解压后，把包括 `references/` 在内的完整 `student-write` 文件夹复制到下表所列的一个目录中。
+
+也可克隆固定版本后安装：
 
 ```sh
-git clone --branch v0.1.0 https://github.com/Morris233/student-write.git
+git clone --branch v0.1.1 https://github.com/Morris233/student-write.git
+cd student-write
 ```
 
 将完整的 `student-write` 文件夹放入下表目录。项目级路径相对**要做课程任务的项目**，个人路径覆盖该用户的多个项目。目标路径下应直接看到 `student-write/SKILL.md`。
@@ -53,9 +56,17 @@ else
 fi
 ```
 
-**客户端安装。** 有内置 `$skill-installer` 的 Codex，可在会话中请求从 `https://github.com/Morris233/student-write/tree/main/skills/student-write` 安装。文件夹安装同样由客户端原生发现。更新时先下载相应版本，将确认无自定义改动的已安装目录整体换成新版。卸载时移除所选作用域里的 `student-write` 目录。必要时重启客户端刷新列表。 [Codex Skills 文档](https://learn.chatgpt.com/docs/build-skills) · [Claude Code 安装位置](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+**客户端安装。** 有内置 `$skill-installer` 的 Codex，可在会话中请求从 `https://github.com/Morris233/student-write/tree/v0.1.1/skills/student-write` 安装。文件夹安装同样由客户端原生发现。更新时先下载相应版本，将确认无自定义改动的已安装目录整体换成新版。卸载时移除所选作用域里的 `student-write` 目录。必要时重启客户端刷新列表。 [Codex Skills 文档](https://learn.chatgpt.com/docs/build-skills) · [Claude Code 安装位置](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
 **作为普通提示词。** 没有原生 Skill 功能时，可以把 [SKILL.md](skills/student-write/SKILL.md) 和当前任务所需的参考文件提供给模型。此方式依靠手动传入资料。
+
+**GitHub CLI 快速安装（可选）。** 如果已装新版 GitHub CLI，在目标课程项目的 Git 仓库根目录运行（此前在 GitHub CLI 2.106.0 上验证了同样的安装方式；旧版请用 ZIP）：
+
+```sh
+gh skill install Morris233/student-write student-write@v0.1.1 --agent codex --scope project
+```
+
+**在 Codex 中检查。** 如果是项目级安装，请打开安装时选定的课程项目。看到 `student-write/SKILL.md` 只说明文件已放到目标目录；接着选择或显式调用 `$student-write`，检查 Codex 能否发现该技能。能看到技能不代表 Codex 已实际打开 `SKILL.md` 或读到 `references/` 中的资料；需要依照资料作答时，请另行确认实际读取情况。
 
 ## 使用
 
@@ -66,7 +77,7 @@ fi
 
 ## 兼容性、测试与边界
 
-| 环境 | v0.1.0 状态 |
+| 环境 | 已验证范围与局限 |
 | --- | --- |
 | Agent Skills 格式 | 通过参考验证器和 skill-creator 结构验证 |
 | Codex CLI | Windows 测试范围及实际触发证据见[评测结果](evals/results/README.md) |
@@ -88,7 +99,7 @@ Skill 本身不采集数据。宿主处理文件、模型调用及数据管理�
 
 欢迎补充原创示例、题型、学科经验、测试与安装反馈。提交前参阅[贡献指南](CONTRIBUTING.md)。
 
-v0.1.0 提供核心规则与公开用例。v0.2.0 计划扩大案例和跨客户端实测，优化触发。v0.3.0 计划增加系统对照评测、课程配置与长文本工作流。v1.0.0 以可复现评测和稳定安装作为目标。详见[更新日志](CHANGELOG.md)。
+v0.1.0 提供核心规则与公开用例。v0.1.1 补充资料依据和安装说明。v0.2.0 计划扩大案例和跨客户端实测，优化触发。v0.3.0 计划增加系统对照评测、课程配置与长文本工作流。v1.0.0 以可复现评测和稳定安装作为目标。详见[更新日志](CHANGELOG.md)。
 
 采用 [MIT License](LICENSE)。
 

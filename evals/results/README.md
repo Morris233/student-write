@@ -4,6 +4,14 @@
 
 Behavioral results describe the tested client, model, prompts, observed activation, and failure cases. Structural validation is tracked separately. The authored examples live in [examples](../../examples/).
 
+## v0.1.1 · 2026-12-03
+
+使用自编用例进行了小规模提示词级复核。模型通过对话收到新版规则摘要，未通过原生 Skill 加载。SW-03 保留测量、比较、调节三个环节，未补写下一轮；SW-16 正确计算温差并说明单次试验限制，未把未知介质写成水；SW-29 按普通 Python 编程任务作答，四条函数断言通过。单次试跑不能证明稳定提升或原生自动触发。
+
+另尝试用仓库运行器在隔离项目中原生运行上述三例的 A/B 两组。六次运行均在 Codex app-server 初始化时因只读文件系统中止，无模型输出和加载轨迹。
+
+A small prompt-level smoke test used a manually supplied summary of the revised guidance, not native loading. SW-03 did not add another feedback cycle; SW-16 did not identify the unspecified substance as water; SW-29 returned ordinary Python code and passed four assertions. All six native A/B attempts stopped during app-server initialization on a read-only filesystem, before any model output. These results do not establish repeatable improvement or native triggering.
+
 ## v0.1.0 · 2026-12-01
 
 在 Windows 上使用 Codex CLI `0.171.0-alpha.13.2`、`gpt-6.2-sol` 和只读权限。对 10 条用例做原生 A/B 试跑。A 组无 Skill，B 组将副本安装到隔离项目的 `.agents/skills/student-write/`。另有 7 条在原 A 项目中预载说明的 C 组和 1 次 App Server 显式调用复核。[可公开的答文、量表分数和触发观察](v0.1.0-pilot.json)
