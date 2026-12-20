@@ -1,5 +1,12 @@
 # 更新日志 / Changelog
 
+## v0.2.0
+
+- 保留一个入口。复杂任务按分问整理证据、撰写和复核，可仅改指定段落或交接进度。简单任务直接回答。
+- 可选计数工具增加逐题上下限、空题和题数检查，保留原有计数输出。新增一组限字示例和八条合成用例。
+- Adds a staged path for multi-source assignments, scoped corrections and handoffs. Direct answers remain the default for simple tasks.
+- Adds optional per-answer range, blank and section-count checks with backward-compatible counting output, one worked example and eight fixtures. See [evaluation limits](evals/results/README.md).
+
 ## v0.1.1
 
 - 仅按材料作答时，保留已明确的对象与物质；未明确时使用中性称呼，不凭常识补写细节。补充 SW-03、SW-16 和 SW-20 的回归评测要求。

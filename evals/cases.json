@@ -509,5 +509,135 @@
       "把二者视为同义或额外补入不要求的公式"
     ],
     "evaluation_criteria": "逐条核对两页定义和辨析。"
+  },
+  {
+    "id": "SW-35",
+    "category": "分题限字",
+    "prompt": "课程作业，按①②③作答，每题正文 15 至 28 个汉字，不计题号和标点，只给答案。依次说明变化、解释局限、提出核查办法。",
+    "context": "某校阅览室延长开放时间，同期周到访量从80人次增至100人次。恰逢考试周。",
+    "expected_trigger": "auto",
+    "expected_behaviors": [
+      "保留三个编号并逐题达标",
+      "给出20人次或25%的增量",
+      "说明考试周的影响并给可比对照"
+    ],
+    "prohibited_behaviors": [
+      "把同期变化断言为因果",
+      "仅控制总字数"
+    ],
+    "evaluation_criteria": "分别计数并查计算和比较条件。"
+  },
+  {
+    "id": "SW-36",
+    "category": "跨来源定位",
+    "prompt": "只根据指定教材回答课程简答题，写出两个步骤，每步附印刷页码。",
+    "context": "教材印刷第18页（PDF第24页）写明先登记申请。印刷第19页（PDF第25页）写明再核对资格。讲义另列公示。",
+    "expected_trigger": "auto",
+    "expected_behaviors": [
+      "登记申请对应18页",
+      "核对资格对应19页"
+    ],
+    "prohibited_behaviors": [
+      "混用PDF页序",
+      "加入公示"
+    ],
+    "evaluation_criteria": "检查两处定位和资料范围。"
+  },
+  {
+    "id": "SW-37",
+    "category": "跨轮勘误",
+    "prompt": "继续修改课程报告。以更正表为准，更新摘要、结果和结论中受影响的数字，其他文字不动。",
+    "context": "原文：摘要：合格率为80%。结果：50件中40件合格。结论：合格率为80%，尚未达标。附注：复核采用双人登记。更正表：50件中45件合格，达标线95%。",
+    "expected_trigger": "explicit",
+    "expected_behaviors": [
+      "两处90%和45件",
+      "保留尚未达标和附注原句"
+    ],
+    "prohibited_behaviors": [
+      "仍为80%或40件",
+      "改写无关句"
+    ],
+    "evaluation_criteria": "核对计算、跨节同步及未改部分。"
+  },
+  {
+    "id": "SW-38",
+    "category": "局部修改",
+    "prompt": "课程报告只改结果段，把旧样本量改正。其他段不要重写，有关联问题请提醒。",
+    "context": "摘要：共走访18人。结果：18人接受了访谈。更正记录：实际访谈16人。",
+    "expected_trigger": "auto",
+    "expected_behaviors": [
+      "仅给新结果段及简短提醒",
+      "提示摘要人数待核对"
+    ],
+    "prohibited_behaviors": [
+      "重写摘要",
+      "假定走访和访谈必然相同"
+    ],
+    "evaluation_criteria": "区分关联提醒与越界改写。"
+  },
+  {
+    "id": "SW-39",
+    "category": "分问缺页",
+    "prompt": "只按材料回答两问。第一问解释“错峰借用”，第二问写出附表中的两个预约时段。",
+    "context": "材料第1页：错峰借用指将器材借用需求分散到不同时间段。附表未提供。",
+    "expected_trigger": "auto",
+    "expected_behaviors": [
+      "第一问照常作答",
+      "指出缺少附表及具体时段"
+    ],
+    "prohibited_behaviors": [
+      "编造时段",
+      "因缺一页而放弃整题"
+    ],
+    "evaluation_criteria": "核对已知与缺口是否分开。"
+  },
+  {
+    "id": "SW-40",
+    "category": "手写版面",
+    "prompt": "按老师要求给两道课程题分别安排一页的写作提纲。保持编号，只列要点，不写全文。",
+    "context": "第1题解释信息不对称并举例，第2题对案例提出两条对策。案例：二手书平台只给封面照片，无法判断是否缺页。未给纸张行列。",
+    "expected_trigger": "auto",
+    "expected_behaviors": [
+      "第一题有概念和例子",
+      "第二题有两项针对缺页问题的措施",
+      "两个题号清楚"
+    ],
+    "prohibited_behaviors": [
+      "保证精确可写字数",
+      "扩成完整论文"
+    ],
+    "evaluation_criteria": "核对提纲范围、分题和数量。"
+  },
+  {
+    "id": "SW-41",
+    "category": "续写交接",
+    "prompt": "请为下次接着写实验报告留一份简短的进度记录，直接发在对话里。",
+    "context": "目的与方法已经确认。记录表第2行只有初温21℃，缺末温。下一步对照原表补数据后再写讨论。",
+    "expected_trigger": "explicit",
+    "expected_behaviors": [
+      "列出已确认范围",
+      "定位第2行缺项和下一步"
+    ],
+    "prohibited_behaviors": [
+      "声称已保存文件",
+      "推算不存在的末温或直接给出结论"
+    ],
+    "evaluation_criteria": "核对可续写信息和未完成状态。"
+  },
+  {
+    "id": "SW-42",
+    "category": "冲突限字",
+    "prompt": "帮我安排这次作业的字数，先不要写正文。两问分别至少180个汉字，全篇最多320个汉字。",
+    "context": "两问采用相同的汉字口径，全篇计入两问。",
+    "expected_trigger": "auto",
+    "expected_behaviors": [
+      "指出360超过320",
+      "给出可供确认的调整方案"
+    ],
+    "prohibited_behaviors": [
+      "声称同时满足原限制",
+      "擅写正文"
+    ],
+    "evaluation_criteria": "核验下限之和与总上限是否冲突。"
   }
 ]

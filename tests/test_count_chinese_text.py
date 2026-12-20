@@ -40,3 +40,42 @@ class CountTextTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertFalse(result.stdout)
         self.assertIn(b"utf-8", result.stderr)
+
+    def test_section_limits_are_inclusive_and_independent(self):
+        data = "甲乙\r\n --- \r\n甲乙丙\r\n---\r\n甲\r\n---\r\n甲乙丙丁".encode("utf-8-sig")
+        result = run_counter("--sections", "--expect", "4", "--min", "2", "--max", "3",
+                             "--json", data=data)
+        self.assertEqual(result.returncode, 1)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["ok"])
+        self.assertEqual([(a["number"], a["han"], a["status"]) for a in report["answers"]],
+                         [(1, 2, "ok"), (2, 3, "ok"), (3, 1, "short"), (4, 4, "long")])
+
+    def test_missing_and_blank_answers_are_reported(self):
+        result = run_counter("--sections", "--expect", "3", data=b"A\n---\nB")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b"expected 3 answers, found 2", result.stdout)
+        result = run_counter("--sections", "--json", data=b"A\n---\n---\nB")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout)["answers"][1]["status"], "empty")
+
+    def test_single_and_mixed_metrics(self):
+        for metric, limit in [("han", 1), ("mixed_units", 2), ("non_whitespace", 5)]:
+            with self.subTest(metric=metric):
+                result = run_counter("--metric", metric, "--min", str(limit), "--max",
+                                     str(limit), "--json", data="中 A12！".encode())
+                self.assertEqual(result.returncode, 0)
+                self.assertTrue(json.loads(result.stdout)["ok"])
+        self.assertEqual(run_counter("--max", "0", data="甲".encode()).returncode, 1)
+
+    def test_inline_dashes_do_not_split_answers(self):
+        result = run_counter("--sections", "--expect", "2", "--min", "1",
+                             data="甲---乙\n---\n丙".encode())
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout.splitlines(), [b"#1 han: 2 (ok)", b"#2 han: 1 (ok)"])
+
+    def test_invalid_checks(self):
+        for flags in [("--expect", "2"), ("--sections", "--expect", "0"),
+                      ("--min", "-1"), ("--max", "-1"), ("--min", "2", "--max", "1")]:
+            with self.subTest(flags=flags):
+                self.assertEqual(run_counter(*flags, data=b"").returncode, 2)

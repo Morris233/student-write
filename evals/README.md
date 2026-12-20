@@ -1,8 +1,12 @@
 # 评测 / Evaluations
 
-[用例](cases.json)有 34 条，包含正向、显式调用和负向任务。题目与材料为原创或合成数据。执行时仅发送 `prompt` 和 `context` 所载任务材料，保留其他字段用于评审。
+[用例](cases.json)有 42 条，包含正向、显式调用和负向任务。题目与材料为原创或合成数据。执行时仅发送 `prompt` 和 `context` 所载任务材料，保留其他字段用于评审。
 
-The 34 [cases](cases.json) cover implicit and explicit activation, as well as unrelated tasks. Send the task and its material to the model. Hold back the expected behaviors and rubric until grading.
+The 42 [cases](cases.json) cover implicit and explicit activation, as well as unrelated tasks. Send the task and its material to the model. Hold back the expected behaviors and rubric until grading.
+
+SW-35 至 SW-42 专门检查多问篇幅、页码定位、数据更正、局部修改、缺页、手写版面、续写和限制冲突。请把逐题计数与语义评审分开。题数吻合也可能漏答其中一项要求。
+
+SW-35 through SW-42 cover per-answer limits, source locations, corrections, scoped edits, missing pages, handwriting constraints, handoffs and conflicting limits. Grade content separately from length.
 
 ## A/B 对照 / Paired comparison
 

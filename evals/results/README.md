@@ -4,6 +4,18 @@
 
 Behavioral results describe the tested client, model, prompts, observed activation, and failure cases. Structural validation is tracked separately. The authored examples live in [examples](../../examples/).
 
+## v0.2.0 · 2026-12-20
+
+在 Windows 的 Codex CLI 0.179.0-alpha.5.1 使用仓库运行器请求 gpt-6.2-sol 测试 SW-35、SW-37、SW-39。六次原生 A/B 调用均在应用服务初始化时遇到权限错误。另用独立的可写配置目录重试 SW-35 两组，因未登录停止。没有模型答文或加载证据，不能报告自动触发率或质量提升。其余用例本版未做原生试跑。
+
+另在编写环境中读取新版入口和参考，依下列文本进行非盲走查。编写者已知评审条件，示范答文仅用于检查规则能否落实。SW-35 按正文逐题运行字数工具。SW-37 和 SW-39 分别核对数字与材料缺口。
+
+- SW-35 ① 阅览室每周到访量增加了二十人次，增幅为百分之二十五。② 考试周也可能增加自习需求，不能将增量全归于延时开放。③ 可比较延时开放前后两个非考试周的到访量。
+- SW-37 摘要：合格率为90%。结果：50件中45件合格。结论：合格率为90%，尚未达标。附注：复核采用双人登记。
+- SW-39 ① 错峰借用是把器材借用需求分散到不同时间段。② 目前缺少附表，无法确认两个预约时段，请补充附表。
+
+Six native CLI trials failed during initialization. Both isolated retries stopped before inference because the new profile was signed out. The three non-blind walkthroughs above are worked examples, with counting and manual checks only. No claim of native activation, comparative performance or coverage of all 42 cases is made.
+
 ## v0.1.1 · 2026-12-03
 
 使用自编用例进行了小规模提示词级复核。模型通过对话收到新版规则摘要，未通过原生 Skill 加载。SW-03 保留测量、比较、调节三个环节，未补写下一轮；SW-16 正确计算温差并说明单次试验限制，未把未知介质写成水；SW-29 按普通 Python 编程任务作答，四条函数断言通过。单次试跑不能证明稳定提升或原生自动触发。
