@@ -19,3 +19,11 @@ python -X utf8 -m unittest discover -s tests -v
 提交 PR 时附上实际运行的检查，更新受影响的中英文 README。行为结果应包含客户端、模型、案例、触发证据和输出。公开前检查轨迹，原始日志默认留在本地。
 
 In your PR, list the checks you ran and sync affected Chinese and English docs. Report model, client, cases, activation evidence, and outputs for behavioral claims. Review traces before sharing and keep raw logs local by default. See the [evaluation guide](evals/README.md).
+
+## 发布 / Release
+
+在干净的工作区运行 `python scripts/package_skill.py v0.2.0` 可在 `dist/` 生成安装包。请将版本换成目标版本。打包范围仅含已加入 Git 的安装目录文件，使用当前工作区内容，统一为 LF 换行。
+
+发布时先同步两个 README 和更新日志，添加 `releases/vX.Y.Z.md`。仅当推送到 main 的最后一次提交标题为 `chore(release): vX.Y.Z` 且三平台验证全部通过时，发布任务才会创建新版本并附上 ZIP 和 SHA-256。普通提交、拉取请求不会发布，已有标签不会被覆盖。
+
+Run `python scripts/package_skill.py v0.2.0` in a clean checkout to reproduce the ZIP. For a new version, update both READMEs and the changelog, add matching release notes, then use the exact subject `chore(release): vX.Y.Z` at the tip of a main push. All three validation jobs must pass before publishing. Existing tags are never replaced.

@@ -25,3 +25,38 @@ jobs:
         run: python -m skills_ref.cli validate skills/student-write
       - name: Check references, fixtures, examples, and counting script
         run: python -X utf8 -m unittest discover -s tests -v
+
+  release:
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'chore(release): v')
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Build and verify the installable archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          subject="$(git log -1 --format=%s)"
+          [[ "$subject" =~ ^chore\(release\):\ (v[0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          test -s "releases/$version.md"
+          python3 scripts/package_skill.py "$version"
+          asset="dist/student-write-$version.zip"
+          cp "releases/$version.md" "$RUNNER_TEMP/notes.md"
+          printf '\nSHA-256 · `%s`\n' "$(sha256sum "$asset" | cut -d ' ' -f1)" >> "$RUNNER_TEMP/notes.md"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publish a new version without replacing an existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$VERSION" --jq '.[].ref')"
+          if grep -Fxq "refs/tags/$VERSION" <<< "$tags"; then exit 1; fi
+          gh release create "$VERSION" "dist/student-write-$VERSION.zip" \
+            --target "$GITHUB_SHA" --title "StudentWrite $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" --latest
